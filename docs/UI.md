@@ -568,6 +568,11 @@ Every row has a state (`data-state`, row `agents-md-md-file-snippets-row-${snipp
   default, remembered in `localStorage` (one choice for all projects), explained by a dark tooltip:
   - "insert now" (`agents-md-md-file-snippets-insert-now`): "insert" puts the snippet above the line of the cursor
     at once (the same text the right side of the diff would have), without the diff modal. Editor only, as "Apply".
+- button "insert" in the footer of the box, on the left of "Refresh" (`agents-md-md-file-snippets-insert-all`,
+  `insertAll()`, dark tooltip, not in delete mode): "insert" of every row "not in md file" at once, one under another
+  from the line of the cursor - always without the diff modal, also when "insert now" is not ticked. Disabled when
+  there is no such row. Stops on the first error
+- popconfirm of "remove": "Yes, remove" is focused when it opens, so Enter confirms (Esc / click outside / "No": no)
 - after every "insert" (with the diff or "insert now") the cursor of the editor is moved under the inserted snippet:
   one empty line below it and then the next line (`lineAfter()` of `MdFileSnippets.tsx`, second param of `onApply`),
   so the next "insert" puts its snippet right under the previous one

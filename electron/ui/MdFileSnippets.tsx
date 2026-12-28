@@ -60,6 +60,9 @@
  *        - "insert" in a row "not in md file": the user puts the cursor in the editor where the snippet should go
  *          (getLine), the diff modal of point 3 opens with the body of the snippet put above that line (insert()).
  *          Checkbox "insert now" (under the rows, off by default, remembered in localStorage): no diff modal, the body goes to the editor at once
+ *        - button "insert" in the footer of the box, on the left of "Refresh" (insertAll()): "insert" of every row
+ *          "not in md file", one under another from the line of the cursor. Always at once, as with "insert now"
+ *          ticked, also when it is not: a queue of diff modals would be one click per snippet again
  *        - button "highlight" of a row: marks the lines of its match in the editor (onShow), pressed again: unmarks.
  *          (It used to be a checkbox + hover over a row - impractical: the marks followed the pointer)
  *        - rows "not in md file" also: snippets from the json which matcher doesn't find in the md file anymore
@@ -296,6 +299,9 @@ export default function MdFileSnippets({
   const confirmId = useId();
 
   const confirm = useRef<HTMLDivElement | null>(null);
+
+  // "Yes, remove" of the popconfirm: focused when the popconfirm opens, so Enter confirms
+  const confirmYes = useRef<HTMLButtonElement | null>(null);
 
   // for the link to the tab "Snippets" in the footer of the box
   const { setParam: setTabParam } = useTabParams();
@@ -640,6 +646,9 @@ export default function MdFileSnippets({
     setRemoving(snippet);
 
     (confirm.current as any)?.showPopover({ source: button });
+
+    // Enter = "Yes, remove". Without it the focus stays on "remove" of the row and Enter presses that one again
+    confirmYes.current?.focus();
   }
 
   // "undo" of a removed row: back on the list as it was. Text cut out of the editor stays cut (Cmd+Z in the editor)
@@ -752,14 +761,18 @@ export default function MdFileSnippets({
    *   left  - 5 lines above that line + 5 lines from it down (the md file as it is)
    *   right - the same lines with the body of the snippet between them (separated with empty lines)
    * "Apply" is the regular apply(): resolved text replaces those lines in the editor, changed body saves the snippet.
+   *
+   * now    - true: no diff modal, straight to the editor (default: the checkbox "insert now")
+   * reveal - false: the page is not scrolled to the cursor and nothing waits (insertAll(): only before the first one)
+   * Returns true when the snippet was put in the editor / the diff was opened, false on error.
    */
-  async function insert(path: string) {
+  async function insert(path: string, now = insertNow, reveal = true): Promise<boolean> {
     const content = getContent();
 
     if (typeof content !== "string") {
       setError("editor is not ready");
 
-      return;
+      return false;
     }
 
     /**
@@ -768,7 +781,7 @@ export default function MdFileSnippets({
      * far away), and only 0.2 sec later the snippet is put there. Without it the text appeared somewhere out of
      * sight. Not with the diff modal: there the place is shown in the diff, nothing is scrolled and nothing waits.
      */
-    if (insertNow) {
+    if (now && reveal) {
       onReveal?.();
 
       // buttons are locked already now: a second click during the wait must not insert the snippet twice
@@ -802,7 +815,7 @@ export default function MdFileSnippets({
       const bottom = cut.below === "" || /^[ \t]*(\n|$)/.test(cut.below) ? "" : "\n";
 
       // checkbox "insert now": no diff modal, the same text the right side of the diff would have goes to the editor
-      if (insertNow) {
+      if (now) {
         const head = cut.before + cut.above + top + trimEmptyLines(snippet.body) + "\n";
 
         const tail = bottom + cut.below + cut.after;
@@ -814,7 +827,7 @@ export default function MdFileSnippets({
 
         setBusy(false);
 
-        return;
+        return true;
       }
 
       setDifferences(0);
@@ -835,9 +848,33 @@ export default function MdFileSnippets({
       });
     } catch (e) {
       setError((e as Error).message);
+
+      setBusy(false);
+
+      return false;
     }
 
     setBusy(false);
+
+    return true;
+  }
+
+  // rows "not in md file" which have the button "insert": listed, not found in the md file, still in the library
+  const missing = rows.filter((row) => row.start === null && row.listed && !row.gone).map((row) => row.snippet);
+
+  /**
+   * Button "insert" of the footer: "insert" of every row "not in md file", in the order of the rows. Each one goes
+   * above the line of the cursor and leaves the cursor under itself (lineAfter()), so they stand one under another.
+   * Always without the diff modal. Stops on the first error: the rest stays "not in md file".
+   */
+  async function insertAll() {
+    for (const [index, path] of missing.entries()) {
+      const ok = await insert(path, true, index === 0);
+
+      if (!ok) {
+        break;
+      }
+    }
   }
 
   const resolved = diff !== null && diff.left === diff.right;
@@ -988,6 +1025,42 @@ export default function MdFileSnippets({
                 open these in "Snippets"
               </a>
             )}
+            {/*
+              "insert" of all rows "not in md file" at once (insertAll()). Not in delete mode: nothing is inserted there.
+              Tooltip on a wrapper, like the checkbox "insert now": a disabled button has no hover.
+            */}
+            {!deleting && (
+              <>
+                <span
+                  aria-describedby={`${optionsId}-insert-all-tip`}
+                  {...{
+                    popovertarget: `${optionsId}-insert-all-tip`,
+                    popovertargetaction: "show",
+                    "data-popover-hover": "",
+                  }}
+                >
+                  <button
+                    type="button"
+                    className="secondary"
+                    onClick={insertAll}
+                    disabled={busy || missing.length === 0}
+                    data-testid="agents-md-md-file-snippets-insert-all"
+                  >
+                    insert
+                  </button>
+                </span>
+                <span
+                  id={`${optionsId}-insert-all-tip`}
+                  data-popover
+                  className="top agents_md_snippets_option_tip"
+                  {...{ popover: "hint" }}
+                >
+                  Inserts every snippet "not in md file" ({missing.length}) at once, one under another, starting above
+                  the line of the cursor of the editor (no cursor: at the end of the file). The same as pressing
+                  "insert" of each row, always without the diff.
+                </span>
+              </>
+            )}
             <button type="button" onClick={match} disabled={busy} data-testid="agents-md-md-file-snippets-refresh">
               {busy ? "..." : "Refresh"}
             </button>
@@ -1038,13 +1111,13 @@ export default function MdFileSnippets({
           </p>
           <button
             type="button"
-            autoFocus
             data-testid="agents-md-md-file-snippets-remove-no"
             {...{ popovertarget: confirmId, popovertargetaction: "hide" }}
           >
             No
           </button>
           <button
+            ref={confirmYes}
             type="button"
             onClick={() => {
               confirm.current?.hidePopover();
