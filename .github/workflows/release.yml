@@ -75,6 +75,7 @@ jobs:
   build:
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    # own runner, registered in the organization: the app is arm64, so it has to be an Apple Silicon mac
     runs-on: [self-hosted, macOS]
     steps:
       - uses: actions/checkout@v7
