@@ -181,6 +181,33 @@ the focus from the input first (`onBlur` -> `text` = `null`), so the reload is a
 was being typed. Everything the page keeps in the url (tab, project, filters) comes back; an editor with unsaved
 changes asks its usual question before the page is left.
 
+### Clone button ("clone window")
+
+**Not in AgentsMD Studio.** It exists in the adaptation of this bar in the web app "Icons" (an installed PWA):
+repository `stopsopa.github.io`, `pages/services/icons/UrlBar.tsx` + `UrlBar.css`.
+
+It opens the page the window is on in another window of the app, the current one stays as it is. Order of the
+buttons there: reload, clone, copy.
+
+```tsx
+<button
+  type="button"
+  className="icons_urlbar_clone"
+  onClick={() => window.open(link, "_blank")}
+  aria-label="open this page in a new window"
+  data-testid="urlbar-clone"
+>
+  <CloneIcon />
+</button>
+```
+
+- `link` is the address of the page (`window.location.href`), never what is typed and not confirmed with Enter.
+- No `noopener`, on purpose: Chrome could treat such a link as a launch of the app and reuse the current window
+  (`launch_handler` of the web manifest).
+- Look: as reload, no round corners and no right border.
+- `CloneIcon` is a placeholder (`data-icon-placeholder="new window"`) until the icon is picked.
+- In Electron `window.open()` alone would not be enough to copy this: the main process decides what a new window is.
+
 ### Copy button and its tooltip
 
 `navigator.clipboard.writeText(value)`, then the tooltip. The button is icon only, its name is `aria-label="copy
