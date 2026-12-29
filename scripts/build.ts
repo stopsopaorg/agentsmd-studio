@@ -17,10 +17,13 @@
  * Besides the bundles: files of npm packages loaded at runtime are copied to electron/ui/dist/npm (copyNpmAssets()
  * below), so the app loads nothing from the internet.
  *
- * And release/README.txt (writeDmgReadme() below): the file shown in the window of the .dmg.
+ * And release/README.txt (writeDmgReadme() below): the file shown in the window of the .dmg, and
+ * release/background.png + background@2x.png (writeDmgBackground() below): the background of that window.
  *
  * Types are not checked here (esbuild only removes them): xx type.
  */
+import { execFileSync } from "node:child_process";
+
 import fs from "node:fs";
 
 import path from "node:path";
@@ -160,9 +163,46 @@ https://github.com/stopsopaorg/agentsmd-studio
   fs.writeFileSync(path.join(root, "release", "README.txt"), text);
 }
 
+/**
+ * Background of the window of the .dmg (electron-builder.yml, dmg.background): plain color with a dashed arrow
+ * pointing from the app (x 130) to Applications (x 410), both at y 130.
+ * The size of this picture is the size of the window, see the comment in electron-builder.yml.
+ * Drawn as svg and converted with sips (tool of macOS, the same as in scripts/icon.sh): @2x straight from the
+ * svg, 1x scaled down from it. electron-builder finds the @2x file by its name and joins both into one tiff.
+ */
+function writeDmgBackground() {
+  const width = 540;
+
+  const height = 500;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * 2}" height="${height * 2}" viewBox="0 0 ${width} ${height}">
+  <rect width="${width}" height="${height}" fill="#ececec"/>
+  <path d="M 242 118 H 272 V 100 L 302 130 L 272 160 V 142 H 242 Z" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round"/>
+</svg>
+`;
+
+  const release = path.join(root, "release");
+
+  const svgFile = path.join(release, "background.svg");
+
+  const retinaFile = path.join(release, "background@2x.png");
+
+  fs.mkdirSync(release, { recursive: true });
+
+  fs.writeFileSync(svgFile, svg);
+
+  execFileSync("sips", ["-s", "format", "png", svgFile, "--out", retinaFile], { stdio: "ignore" });
+
+  execFileSync("sips", ["-z", String(height), String(width), retinaFile, "--out", path.join(release, "background.png")], {
+    stdio: "ignore",
+  });
+}
+
 copyNpmAssets();
 
 writeDmgReadme();
+
+writeDmgBackground();
 
 if (watch) {
   const context = await esbuild.context(options);
