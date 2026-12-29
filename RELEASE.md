@@ -23,7 +23,7 @@ commits on main ──> release-please keeps PR "chore(main): release x.y.z" up 
 | [release-please](https://github.com/googleapis/release-please) (`googleapis/release-please-action@v5`) | `.github/workflows/release.yml`, job `release-please` | reads the commits, keeps the release pull request, after its merge creates the tag and the GitHub release |
 | `release-please-config.json` | root | what is released and which files carry the version |
 | `.release-please-manifest.json` | root | the last released version (`{ ".": "0.5.0" }`), release-please counts from it |
-| GitHub Actions, runner `macos-15` | `.github/workflows/release.yml`, job `build` | type check, tests, compiles the rust matcher, bundles the UI, packages the app |
+| GitHub Actions, self-hosted macOS runner | `.github/workflows/release.yml`, job `build` | type check, tests, compiles the rust matcher, bundles the UI, packages the app |
 | [electron-builder](https://www.electron.build) | `electron-builder.yml` | `.dmg` + `.zip` for mac arm64, ad-hoc signed, into `release/` |
 | `gh release upload` | last step of job `build` | attaches both files to the release |
 | `.github/workflows/ci.yml` | branches other than `main`, pull requests | types + all tests, releases nothing. Must not start for the release pull request, see "The release pull request must not start a workflow" |
@@ -71,7 +71,7 @@ release-please looks only at the first line (and at a `BREAKING CHANGE:` footer)
 4. **Tag and GitHub release.** The merge is a push to `main`, so the workflow runs again. This time release-please
    sees its own merged release commit: it creates the tag `vx.y.z` on `main` and the GitHub release with the same
    notes as the new section of `CHANGELOG.md`. Output `release_created` is `true`.
-5. **Build.** Job `build` (condition: `release_created == 'true'`) checks out that commit on `macos-15` and runs:
+5. **Build.** Job `build` (condition: `release_created == 'true'`) checks out that commit on the self-hosted macOS runner and runs:
    `pnpm install --frozen-lockfile`, `tsc --noEmit`, `electron/matcher/compile.sh`, `node --test`,
    `node scripts/build.ts`, `electron-builder --mac --arm64 --publish never`, then
    `gh release upload vx.y.z release/*.dmg release/*.zip --clobber`.
