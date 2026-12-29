@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.0](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.1.1...v2.2.0) (2026-12-29)
+
+
+### Features
+
+* **ui:** add icons to the pull and push buttons ([0483f0e](https://github.com/stopsopaorg/agentsmd-studio/commit/0483f0e4ec30bf04f4449ba7e6f09a48b19a55c0))
+
+
+### Bug Fixes
+
+* point agentsmd-studio to its new home github.com/stopsopaorg/agentsmd-studio ([d2c04dc](https://github.com/stopsopaorg/agentsmd-studio/commit/d2c04dc929b23416f3b3f89e522a529868484581))
+
 ## [2.1.1](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.1.0...v2.1.1) (2026-12-23)
 
 
