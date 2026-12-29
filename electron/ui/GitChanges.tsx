@@ -795,7 +795,7 @@ export default function GitChanges() {
           data-testid="agents-md-git-pull"
         >
           <PullIcon />
-          Pull{status !== null && status.behind > 0 ? ` ↓${status.behind}` : ""}
+          Pull{status !== null && status.behind > 0 ? ` ${status.behind}` : ""}
         </button>
         {/* no upstream: the first push creates the branch on origin */}
         <button
@@ -811,7 +811,7 @@ export default function GitChanges() {
           data-testid="agents-md-git-push"
         >
           <PushIcon />
-          Push{status !== null && status.ahead > 0 ? ` ↑${status.ahead}` : ""}
+          Push{status !== null && status.ahead > 0 ? ` ${status.ahead}` : ""}
         </button>
       </div>
     );
