@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.2.2...v2.3.0) (2026-12-29)
+
+
+### Features
+
+* **dist:** add a README.md to the dmg ([8c5c961](https://github.com/stopsopaorg/agentsmd-studio/commit/8c5c961a018722fa8d8adf32873f4ef98ff46039))
+
 ## [2.2.2](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.2.1...v2.2.2) (2026-12-29)
 
 
