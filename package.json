@@ -8,7 +8,7 @@
   "main": "electron/main/main.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stopsopa/agentsmd-studio.git"
+    "url": "git+https://github.com/stopsopaorg/agentsmd-studio.git"
   },
   "license": "MIT",
   "dependencies": {

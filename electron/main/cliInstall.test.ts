@@ -39,12 +39,12 @@ describe("cliInstall", () => {
     assert.strictEqual(
       status.shells[0].code,
       [
-        "if grep -qF '# agentsmd-studio - https://github.com/stopsopa/agentsmd-studio' ~/.zshrc 2> /dev/null; then",
+        "if grep -qF '# agentsmd-studio - https://github.com/stopsopaorg/agentsmd-studio' ~/.zshrc 2> /dev/null; then",
         '  echo "already in ~/.zshrc, nothing added"',
         "else",
         "  cat <<'EEE' >> ~/.zshrc",
         "",
-        "# agentsmd-studio - https://github.com/stopsopa/agentsmd-studio",
+        "# agentsmd-studio - https://github.com/stopsopaorg/agentsmd-studio",
         'export PATH="${HOME}/.config/agentsmd-studio:${PATH}"',
         "EEE",
         '  echo "added to ~/.zshrc"',
@@ -131,7 +131,7 @@ describe("cliInstall", () => {
 
     assert.strictEqual(
       fs.readFileSync(path.join(other, ".zshrc"), "utf8"),
-      '\n# agentsmd-studio - https://github.com/stopsopa/agentsmd-studio\nexport PATH="${HOME}/.config/agentsmd-studio:${PATH}"\n'
+      '\n# agentsmd-studio - https://github.com/stopsopaorg/agentsmd-studio\nexport PATH="${HOME}/.config/agentsmd-studio:${PATH}"\n'
     );
 
     assert.strictEqual(cliStatus(path.join(other, ".config", "agentsmd-studio"), other).shells[0].found, true);

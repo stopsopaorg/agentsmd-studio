@@ -68,7 +68,7 @@ export default function AppFooter() {
           {/* repository of the project: opened in the browser of the system (main.ts sends foreign urls there) */}
           <a
             className="app_footer_version"
-            href="https://github.com/stopsopa/agentsmd-studio"
+            href="https://github.com/stopsopaorg/agentsmd-studio"
             target="_blank"
             rel="noreferrer"
             data-testid="app-footer-version"

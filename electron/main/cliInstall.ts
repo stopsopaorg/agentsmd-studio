@@ -95,17 +95,17 @@ function withHome(dir: string, home: string): string {
 }
 
 // comment above the line in the startup file: who added it, and what the script looks for before adding it again
-export const MARKER = "# agentsmd-studio - https://github.com/stopsopa/agentsmd-studio";
+export const MARKER = "# agentsmd-studio - https://github.com/stopsopaorg/agentsmd-studio";
 
 /**
  * Script for a terminal which adds the line to the startup file, once (run again: "already in ..., nothing added"):
  *
- *   if grep -qF '# agentsmd-studio - https://github.com/stopsopa/agentsmd-studio' ~/.zshrc 2> /dev/null; then
+ *   if grep -qF '# agentsmd-studio - https://github.com/stopsopaorg/agentsmd-studio' ~/.zshrc 2> /dev/null; then
  *     echo "already in ~/.zshrc, nothing added"
  *   else
  *     cat <<'EEE' >> ~/.zshrc
  *
- *   # agentsmd-studio - https://github.com/stopsopa/agentsmd-studio
+ *   # agentsmd-studio - https://github.com/stopsopaorg/agentsmd-studio
  *   export PATH="${HOME}/.config/agentsmd-studio:${PATH}"
  *   EEE
  *     echo "added to ~/.zshrc"

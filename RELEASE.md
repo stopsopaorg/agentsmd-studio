@@ -76,7 +76,7 @@ release-please looks only at the first line (and at a `BREAKING CHANGE:` footer)
    `node scripts/build.ts`, `electron-builder --mac --arm64 --publish never`, then
    `gh release upload vx.y.z release/*.dmg release/*.zip --clobber`.
 6. **Done.** The release page has `AgentsMD-Studio-x.y.z-arm64.dmg` and `.zip`, the link
-   [releases/latest](https://github.com/stopsopa/agentsmd-studio/releases/latest) points to it.
+   [releases/latest](https://github.com/stopsopaorg/agentsmd-studio/releases/latest) points to it.
 
 A failing test or type error in step 5 leaves a release without files: fix it on `main` and re-run the job, or
 release the fix as the next patch version.
@@ -91,7 +91,7 @@ The changelog is not written by anybody, it is assembled:
 3. The rest is grouped by type into sections, each line gets the scope in bold and a link to its commit:
 
    ```md
-   ## [0.5.0](https://github.com/stopsopa/agentsmd-studio/compare/v0.4.0...v0.5.0) (2026-12-19)
+   ## [0.5.0](https://github.com/stopsopaorg/agentsmd-studio/compare/v0.4.0...v0.5.0) (2026-12-19)
 
    ### Features
 
@@ -143,7 +143,7 @@ in `extra-files`.
   requests" - the failed run prints this instruction in its summary. From a terminal:
 
   ```sh
-  gh api -X PUT repos/stopsopa/agentsmd-studio/actions/permissions/workflow \
+  gh api -X PUT repos/stopsopaorg/agentsmd-studio/actions/permissions/workflow \
     -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
   ```
 

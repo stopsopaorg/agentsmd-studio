@@ -169,7 +169,7 @@ How it works inside: [docs/CONTEXT.md](docs/CONTEXT.md).
 ## Install the app
 
 1. Download `AgentsMD-Studio-<version>-arm64.dmg` from
-   [Releases](https://github.com/stopsopa/agentsmd-studio/releases/latest).
+   [Releases](https://github.com/stopsopaorg/agentsmd-studio/releases/latest).
 2. Open the dmg and drag **AgentsMD Studio** to **Applications**.
 3. The app is not signed with an Apple Developer ID, so macOS blocks it after a download. Unblock it once:
 
@@ -233,12 +233,12 @@ standing in the directory of any git repository. It needs only `git`.
    | bash  | `~/.bash_profile` (or `~/.bashrc` when your `~/.bash_profile` loads it) |
 
    ```sh
-   if grep -qF '# agentsmd-studio - https://github.com/stopsopa/agentsmd-studio' ~/.zshrc 2> /dev/null; then
+   if grep -qF '# agentsmd-studio - https://github.com/stopsopaorg/agentsmd-studio' ~/.zshrc 2> /dev/null; then
      echo "already in ~/.zshrc, nothing added"
    else
      cat <<'EEE' >> ~/.zshrc
 
-   # agentsmd-studio - https://github.com/stopsopa/agentsmd-studio
+   # agentsmd-studio - https://github.com/stopsopaorg/agentsmd-studio
    export PATH="${HOME}/.config/agentsmd-studio:${PATH}"
    EEE
      echo "added to ~/.zshrc"

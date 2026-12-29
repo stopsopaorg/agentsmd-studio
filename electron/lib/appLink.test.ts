@@ -73,7 +73,7 @@ describe("pageOfLink", () => {
 
     assert.strictEqual(pageOfLink("agentsmd-studio://open_project?git=x"), null);
 
-    assert.strictEqual(pageOfLink("https://github.com/stopsopa/agentsmd-studio"), null);
+    assert.strictEqual(pageOfLink("https://github.com/stopsopaorg/agentsmd-studio"), null);
 
     assert.strictEqual(pageOfLink("//evil.com/x"), null);
 
