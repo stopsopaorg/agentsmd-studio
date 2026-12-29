@@ -11,6 +11,38 @@
  */
 import React from "react";
 
+// svg/charm-download.svg (charm:download): button "Pull" (GitChanges.tsx)
+export function PullIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 -4.5 24 24" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+        d="m3.25 13.25h9m-8.5-6.5 4 3.5 4-3.5m-4-5v8.5"
+      />
+    </svg>
+  );
+}
+
+// svg/charm-upload.svg (charm:upload): button "Push" (GitChanges.tsx)
+export function PushIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 -3.5 24 24" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+        d="m3.75 2.75h9m-8.5 6.5 4-3.5 4 3.5m-4 5v-8.5"
+      />
+    </svg>
+  );
+}
+
 // svg/coolicons-copy.svg (coolicons:copy)
 export function CloneIcon() {
   return (

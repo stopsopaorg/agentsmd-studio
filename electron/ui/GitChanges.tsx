@@ -69,6 +69,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { api } from "./api.ts";
 
 import GitDiffView from "./GitDiffView.tsx";
+import { PullIcon, PushIcon } from "./Icons.tsx";
 
 import { Modal } from "../vendor/popover/PopoverModal.tsx";
 
@@ -789,17 +790,16 @@ export default function GitChanges() {
         {/* pull is active also with nothing known to pull: the number is only as fresh as the last fetch */}
         <button
           type="button"
-          className="secondary"
           disabled={busy || fetching || status === null || status.upstream === null}
           onClick={() => sync("pull")}
           data-testid="agents-md-git-pull"
         >
+          <PullIcon />
           Pull{status !== null && status.behind > 0 ? ` ↓${status.behind}` : ""}
         </button>
         {/* no upstream: the first push creates the branch on origin */}
         <button
           type="button"
-          className="secondary"
           disabled={
             busy ||
             fetching ||
@@ -810,6 +810,7 @@ export default function GitChanges() {
           onClick={() => sync("push")}
           data-testid="agents-md-git-push"
         >
+          <PushIcon />
           Push{status !== null && status.ahead > 0 ? ` ↑${status.ahead}` : ""}
         </button>
       </div>
