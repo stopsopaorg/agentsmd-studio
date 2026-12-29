@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.2](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.3.1...v2.3.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **dist:** bring back the arrow in the dmg window with own 540x500 background ([fcbf7e2](https://github.com/stopsopaorg/agentsmd-studio/commit/fcbf7e29738dd6244dd393d10b6585fca06eb64a))
+* **dist:** fit the whole content of the dmg in its window without extra files ([d695bf9](https://github.com/stopsopaorg/agentsmd-studio/commit/d695bf9bce2cf22532c6cb54d474b3418319f4e0))
+
 ## [2.3.1](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.3.0...v2.3.1) (2026-12-29)
 
 
