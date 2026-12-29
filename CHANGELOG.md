@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.1](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.2.0...v2.2.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **matcher:** start the matcher process under a macos background service ([4f80bcd](https://github.com/stopsopaorg/agentsmd-studio/commit/4f80bcdcff400d23efda092a4de652eacedf1c60))
+* publish the mac app files missing from release 2.2.0 ([367074b](https://github.com/stopsopaorg/agentsmd-studio/commit/367074b5ea031919572a042819a3beb18b5fdd8f))
+
 ## [2.2.0](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.1.1...v2.2.0) (2026-12-29)
 
 
