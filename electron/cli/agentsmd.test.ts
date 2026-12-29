@@ -91,7 +91,15 @@ describe("cli/agentsmd link", () => {
       spawnSync("/bin/bash", [script, ...args], {
         cwd,
         encoding: "utf8",
-        env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, AGENTSMD_STUDIO_PROTOCOL: "agentsmd-studio-test", ...env },
+        // git config of the machine (e.g. url.*.insteadOf on a CI runner) would rewrite the url of origin
+        env: {
+          ...process.env,
+          PATH: `${bin}:${process.env.PATH}`,
+          AGENTSMD_STUDIO_PROTOCOL: "agentsmd-studio-test",
+          GIT_CONFIG_GLOBAL: "/dev/null",
+          GIT_CONFIG_NOSYSTEM: "1",
+          ...env,
+        },
       });
 
     const link = () => (fs.existsSync(opened) ? fs.readFileSync(opened, "utf8") : null);
