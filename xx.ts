@@ -226,6 +226,24 @@ ls -la release
 `,
       description: `build everything and package the mac app (arm64, ad-hoc signed) -> release/*.dmg + *.zip  [electron-builder.yml]`,
     },
+    [`dmg`]: {
+      command: `
+set -e
+cd "${ctx.configDir}"
+node scripts/build.ts
+APP="release/mac-arm64/AgentsMD Studio.app"
+if [ -d "\${APP}" ]; then
+  node_modules/.bin/electron-builder --prepackaged "\${APP}" --mac dmg --arm64 --publish never
+else
+  /bin/bash electron/matcher/compile.sh
+  node_modules/.bin/electron-builder --mac dmg --arm64 --publish never
+fi
+VERSION="\$(node -p "require('./package.json').version")"
+hdiutil detach "/Volumes/AgentsMD Studio \${VERSION}-arm64" > /dev/null 2>&1 || true
+open "release/AgentsMD-Studio-\${VERSION}-arm64.dmg"
+`,
+      description: `preview of the window of the .dmg after changing "dmg" in electron-builder.yml: build only the .dmg (reuses the app already packaged in release/mac-arm64 by xx dist, so it is fast) and open it in Finder  [electron-builder.yml]`,
+    },
     [`hardlinks`]: {
       command: `
 set -e

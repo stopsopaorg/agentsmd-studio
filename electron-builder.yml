@@ -44,11 +44,18 @@ mac:
   gatekeeperAssess: false
   artifactName: "AgentsMD-Studio-${version}-${arch}.${ext}"
 dmg:
+  # No background picture and no icon of the volume, on purpose: both are stored in the image as hidden files
+  # (.background.tiff, .VolumeIcon.icns), which Finder with "show hidden files" on presents as extra icons
+  # and scrolls the window because of them. Besides: with a background picture dmg-builder ignores "window"
+  # below and takes the size of the picture (its template: 540x380, the README was cut off).
+  backgroundColor: "#ececec"
+  icon: null
   window:
     width: 540
-    height: 440
+    # room also for the path bar and the status bar of Finder, when the user has them turned on
+    height: 500
   contents:
-    - { x: 130, y: 150 } # the app
-    - { x: 410, y: 150, type: link, path: /Applications }
+    - { x: 130, y: 140 } # the app
+    - { x: 410, y: 140, type: link, path: /Applications }
     # written by scripts/build.ts, which has to run before electron-builder
-    - { x: 270, y: 310, type: file, path: release/README.txt }
+    - { x: 270, y: 320, type: file, path: release/README.txt }
