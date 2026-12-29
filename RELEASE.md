@@ -308,8 +308,8 @@ cat "/Volumes/<App name>/README.txt"               # the version of this build, 
 hdiutil detach "/Volumes/<App name>"
 ```
 
-State of this repository on 2026-12-29: the `.dmg` of AgentsMD Studio has it, as `README.md` (not `.txt`):
-`scripts/build.ts` writes `release/README.md`, `electron-builder.yml` lists it in `dmg.contents`.
+State of this repository on 2026-12-29: the `.dmg` of AgentsMD Studio has it:
+`scripts/build.ts` writes `release/README.txt`, `electron-builder.yml` lists it in `dmg.contents`.
 
 ## Good to know
 

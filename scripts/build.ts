@@ -17,7 +17,7 @@
  * Besides the bundles: files of npm packages loaded at runtime are copied to electron/ui/dist/npm (copyNpmAssets()
  * below), so the app loads nothing from the internet.
  *
- * And release/README.md (writeDmgReadme() below): the file shown in the window of the .dmg.
+ * And release/README.txt (writeDmgReadme() below): the file shown in the window of the .dmg.
  *
  * Types are not checked here (esbuild only removes them): xx type.
  */
@@ -139,16 +139,14 @@ function copyNpmAssets() {
 function writeDmgReadme() {
   const { productName, version } = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 
-  const text = `# ${productName} ${version}
+  const text = `${productName} ${version}
 
 1. Drag ${productName} to Applications.
 
 2. Run this once in Terminal, otherwise macOS refuses to open the app
    (it is not signed with an Apple certificate):
 
-   \`\`\`sh
    xattr -cr "/Applications/${productName}.app"
-   \`\`\`
 
 3. Open ${productName}. The first start shows the Setup screen: fill it and press Save.
 
@@ -159,7 +157,7 @@ https://github.com/stopsopaorg/agentsmd-studio
 
   fs.mkdirSync(path.join(root, "release"), { recursive: true });
 
-  fs.writeFileSync(path.join(root, "release", "README.md"), text);
+  fs.writeFileSync(path.join(root, "release", "README.txt"), text);
 }
 
 copyNpmAssets();
