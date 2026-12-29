@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.2](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.2.1...v2.2.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **test:** [no ci] ignore the git config of the machine in the command line tool tests ([a5d5c88](https://github.com/stopsopaorg/agentsmd-studio/commit/a5d5c8899136b2adfa21f51a2e6ac07fbdae5e27))
+
 ## [2.2.1](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.2.0...v2.2.1) (2026-12-29)
 
 
