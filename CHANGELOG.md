@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.1](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.3.0...v2.3.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **dist:** ship README.txt in plain text in the dmg instead of README.md ([c8b09c7](https://github.com/stopsopaorg/agentsmd-studio/commit/c8b09c76504dd035968e448bb0f87662513a34cd))
+
 ## [2.3.0](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.2.2...v2.3.0) (2026-12-29)
 
 
