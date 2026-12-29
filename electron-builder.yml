@@ -43,3 +43,12 @@ mac:
   hardenedRuntime: false
   gatekeeperAssess: false
   artifactName: "AgentsMD-Studio-${version}-${arch}.${ext}"
+dmg:
+  window:
+    width: 540
+    height: 440
+  contents:
+    - { x: 130, y: 150 } # the app
+    - { x: 410, y: 150, type: link, path: /Applications }
+    # written by scripts/build.ts, which has to run before electron-builder
+    - { x: 270, y: 310, type: file, path: release/README.md }

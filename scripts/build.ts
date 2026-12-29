@@ -17,6 +17,8 @@
  * Besides the bundles: files of npm packages loaded at runtime are copied to electron/ui/dist/npm (copyNpmAssets()
  * below), so the app loads nothing from the internet.
  *
+ * And release/README.md (writeDmgReadme() below): the file shown in the window of the .dmg.
+ *
  * Types are not checked here (esbuild only removes them): xx type.
  */
 import fs from "node:fs";
@@ -128,7 +130,41 @@ function copyNpmAssets() {
   }
 }
 
+/**
+ * The app is not signed by Apple, and somebody who has only the .dmg sees neither the release page nor the
+ * repository: the instruction how to unblock the app travels inside the image (electron-builder.yml,
+ * dmg.contents). Generated, so that the version is the one of this build (RELEASE.md, "The .dmg must contain
+ * a README").
+ */
+function writeDmgReadme() {
+  const { productName, version } = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+
+  const text = `# ${productName} ${version}
+
+1. Drag ${productName} to Applications.
+
+2. Run this once in Terminal, otherwise macOS refuses to open the app
+   (it is not signed with an Apple certificate):
+
+   \`\`\`sh
+   xattr -cr "/Applications/${productName}.app"
+   \`\`\`
+
+3. Open ${productName}. The first start shows the Setup screen: fill it and press Save.
+
+After every update repeat step 2.
+
+https://github.com/stopsopaorg/agentsmd-studio
+`;
+
+  fs.mkdirSync(path.join(root, "release"), { recursive: true });
+
+  fs.writeFileSync(path.join(root, "release", "README.md"), text);
+}
+
 copyNpmAssets();
+
+writeDmgReadme();
 
 if (watch) {
   const context = await esbuild.context(options);

@@ -308,8 +308,8 @@ cat "/Volumes/<App name>/README.txt"               # the version of this build, 
 hdiutil detach "/Volumes/<App name>"
 ```
 
-State of this repository on 2026-12-23: the `.dmg` of AgentsMD Studio has no README yet, the `xattr` command is
-only in the README of the repository ("Install"). `stopsopa/clipboard` and `stopsopa/LaunchKit` have it.
+State of this repository on 2026-12-29: the `.dmg` of AgentsMD Studio has it, as `README.md` (not `.txt`):
+`scripts/build.ts` writes `release/README.md`, `electron-builder.yml` lists it in `dmg.contents`.
 
 ## Good to know
 
