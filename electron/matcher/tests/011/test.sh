@@ -47,7 +47,7 @@ mkdir -p "${_DIR}/out.snippets"
 _SNIPPETS="${_DIR}/out.snippets"
 # socket, lock and log of the test in a short directory: the system limits the path of a unix socket to ~100
 # characters and the directory of the test can be deeper than that (depends on where the repository is cloned)
-_RUN="/tmp/agentsmd-studio-tests/$(basename "${_DIR}")"
+_RUN="/tmp/agentsmd-studio-tests-${UID}/$(basename "${_DIR}")"
 # fresh on every run: checks count lines of the log
 rm -rf "${_RUN}"
 mkdir -p "${_RUN}"

@@ -131,7 +131,9 @@ EEE
     LAST_SPAWN="${SECONDS}"
 
     # all three streams redirected: the process must not keep stdout / stderr of this script open
-    nohup "${@}" >> "${SOCKET}.log" 2>&1 < /dev/null &
+    # no nohup: on macOS it refuses to run anything under a background service (CI runner)
+    # "can't detach from console", ignoring SIGHUP in a subshell does the same job
+    (trap '' HUP; exec "${@}") >> "${SOCKET}.log" 2>&1 < /dev/null &
   fi
 
   sleep "$(printf '%d.%03d' "$((DELAY_MS / 1000))" "$((DELAY_MS % 1000))")"
