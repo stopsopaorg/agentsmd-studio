@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   check:
-    runs-on: macos-15
+    runs-on: [self-hosted, macOS]
     steps:
       - uses: actions/checkout@v7
 
