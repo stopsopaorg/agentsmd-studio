@@ -29,6 +29,9 @@
  * the remote. The remote is asked (POST /git/fetch) on every opening of the modal and on "Refresh", the background
  * poll doesn't use the network.
  *
+ * The modal always opens on the tab "Not staged". Label of the tab "History" shows how many commits the local branch is
+ * behind the remote: "History (0)" also when it is ahead, red warning icon when there is something to pull.
+ *
  * Tab "History" (GET /git/history): commits of the current branch and of its upstream, the newest first. Labels show
  * where the local branch and where the remote one is, ↑ = commit not pushed yet, ↓ = not pulled yet. Other branches
  * are not shown on purpose. Loaded when the tab is opened and again when one of both sides moves.
@@ -61,7 +64,7 @@
  * agents-md-git-check-<side>-<file>, agents-md-git-check-all-<side>, agents-md-git-<stage|unstage>-selected,
  * agents-md-git-discard-<side>-<file>, agents-md-git-discard-selected-<side>, agents-md-git-confirm,
  * agents-md-git-confirm-yes, agents-md-git-confirm-no, agents-md-git-pull, agents-md-git-push,
- * agents-md-git-tab-history, agents-md-git-history, agents-md-git-history-sync, agents-md-git-history-row-<short hash>,
+ * agents-md-git-tab-history, agents-md-git-tab-history-behind (warning icon), agents-md-git-tab-unstaged, agents-md-git-history, agents-md-git-history-sync, agents-md-git-history-row-<short hash>,
  * agents-md-git-history-local, agents-md-git-history-remote, agents-md-git-shortcuts-<side>.
  */
 import React, { useEffect, useRef, useState } from "react";
@@ -69,7 +72,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { api } from "./api.ts";
 
 import GitDiffView from "./GitDiffView.tsx";
-import { PullIcon, PushIcon } from "./Icons.tsx";
+import { PullIcon, PushIcon, WarningIcon } from "./Icons.tsx";
 
 import { Modal } from "../vendor/popover/PopoverModal.tsx";
 
@@ -123,6 +126,9 @@ const WHERE: Record<GitCommit["where"], { sign: string; label: string }> = {
 
 // index of the tab "History"
 const HISTORY_TAB = 0;
+
+// index of the tab "Not staged"
+const UNSTAGED_TAB = 1;
 
 // after a successful commit the tab "History" is opened with this delay
 const HISTORY_AFTER_COMMIT_MS = 1000;
@@ -262,8 +268,8 @@ export default function GitChanges() {
 
   const [history, setHistory] = useState<GitHistory | null>(null);
 
-  // 0: history (HISTORY_TAB, shown on every opening of the modal), 1: not staged, 2: staged
-  const [tab, setTab] = useState(HISTORY_TAB);
+  // 0: history (HISTORY_TAB), 1: not staged (UNSTAGED_TAB, shown on every opening of the modal), 2: staged
+  const [tab, setTab] = useState(UNSTAGED_TAB);
 
   const [selected, setSelected] = useState<{ file: string; side: Side } | null>(null);
 
@@ -886,6 +892,8 @@ export default function GitChanges() {
 
   const count = status?.files.length ?? 0;
 
+  const behind = status?.behind ?? 0;
+
   return (
     <>
       <button
@@ -893,7 +901,7 @@ export default function GitChanges() {
         className="gcp-css secondary agents_md_git_open"
         onClick={() => {
           setOpen(true);
-          setTab(HISTORY_TAB);
+          setTab(UNSTAGED_TAB);
           setOutput(null);
           refreshWithRemote();
         }}
@@ -1012,11 +1020,31 @@ export default function GitChanges() {
         <div className="agents_md_git_layout">
           <div className="agents_md_git_side">
             <Tabs index={tab} onChange={setTab} data-testid="agents-md-git-tabs">
-              <Tab label="History" buttonProps={{ "data-testid": "agents-md-git-tab-history" }}>
+              <Tab
+                label={
+                  <>
+                    History ({behind})
+                    {behind > 0 && (
+                      <span
+                        className="agents_md_git_behind"
+                        role="img"
+                        aria-label="behind the remote"
+                        data-testid="agents-md-git-tab-history-behind"
+                      >
+                        <WarningIcon />
+                      </span>
+                    )}
+                  </>
+                }
+                buttonProps={{ "data-testid": "agents-md-git-tab-history" }}
+              >
                 {syncBar()}
                 {historyList()}
               </Tab>
-              <Tab label={`Not staged (${unstagedFiles.length})`}>
+              <Tab
+                label={`Not staged (${unstagedFiles.length})`}
+                buttonProps={{ "data-testid": "agents-md-git-tab-unstaged" }}
+              >
                 {bar(unstagedFiles, "unstaged")}
                 {list(unstagedFiles, "unstaged")}
                 {shortcuts(unstagedFiles, "unstaged")}

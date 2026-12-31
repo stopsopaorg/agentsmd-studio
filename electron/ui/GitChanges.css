@@ -385,6 +385,18 @@
     padding: 8px 0;
   }
 
+  /* warning icon in the label of the tab "History": the branch is behind the remote */
+  .agents_md_git_behind {
+    display: inline-block;
+    margin-left: 4px;
+    color: #d93025;
+    vertical-align: -2px;
+
+    svg {
+      display: block;
+    }
+  }
+
   /* tab "History": commits of the current branch, local + remote */
   .agents_md_git_history_sync {
     padding: 6px 2px;
