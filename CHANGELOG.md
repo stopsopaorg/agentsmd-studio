@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.1](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.4.0...v2.4.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* gh secret set RELEASE_PLEASE_TOKEN --repo stopsopaorg/agentsmd-studio ([4d6645d](https://github.com/stopsopaorg/agentsmd-studio/commit/4d6645dc33155c2b2aa71571f086178a07e45607))
+
 ## [2.4.0](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.3.2...v2.4.0) (2026-12-31)
 
 
