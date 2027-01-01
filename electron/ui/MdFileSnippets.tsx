@@ -112,7 +112,15 @@ import { snippetsListUrl, useSearchParams, useTabParams } from "./urlState.ts";
 
 import { cutMd, splitLines, trimEmptyLines, uncovered, type Cut } from "./cutMd.ts";
 
+import { KeybindingTip } from "./KeybindingTip.tsx";
+
 import "./MdFileSnippets.css";
+
+// data-keybinding of the buttons of the popconfirm of "remove" ("keys-opus56" skill, activate() in agents_md.entry.tsx)
+const KEYS = {
+  yes: "remove-yes::enter",
+  no: "remove-no::escape",
+};
 
 // localStorage: state of the checkbox "insert now", shared by all projects ("1" / "0")
 const STORAGE_INSERT_NOW = "agents_md_md_file_snippets_insert_now";
@@ -302,6 +310,19 @@ export default function MdFileSnippets({
 
   // "Yes, remove" of the popconfirm: focused when the popconfirm opens, so Enter confirms
   const confirmYes = useRef<HTMLButtonElement | null>(null);
+
+  // popconfirm on the screen: its buttons show their shortcuts all the time (<KeybindingTip always>)
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
+  // ref of the popconfirm. "toggle" is bound here: the element is rendered inside of <Modal>, it doesn't have to
+  // exist when this component mounts
+  function setConfirm(popover: HTMLDivElement | null) {
+    if (popover !== null && popover !== confirm.current) {
+      popover.addEventListener("toggle", (e) => setConfirmOpen((e as ToggleEvent).newState === "open"));
+    }
+
+    confirm.current = popover;
+  }
 
   // for the link to the tab "Snippets" in the footer of the box
   const { setParam: setTabParam } = useTabParams();
@@ -1096,7 +1117,7 @@ export default function MdFileSnippets({
           Attributes lowercase in an object: react 18 types don't know them.
         */}
         <div
-          ref={confirm}
+          ref={setConfirm}
           id={confirmId}
           data-popover
           className="left agents_md_snippets_popconfirm"
@@ -1109,27 +1130,33 @@ export default function MdFileSnippets({
             {removing !== null && onList(removing) && matching.includes(removing) && " and"}
             {removing !== null && matching.includes(removing) && " its text from the md file in the editor"}?
           </p>
-          <button
-            type="button"
-            data-testid="agents-md-md-file-snippets-remove-no"
-            {...{ popovertarget: confirmId, popovertargetaction: "hide" }}
-          >
-            No
-          </button>
-          <button
-            ref={confirmYes}
-            type="button"
-            onClick={() => {
-              confirm.current?.hidePopover();
+          <KeybindingTip shortcut={KEYS.no} position="bottom" always={confirmOpen}>
+            <button
+              type="button"
+              data-testid="agents-md-md-file-snippets-remove-no"
+              data-keybinding={KEYS.no}
+              {...{ popovertarget: confirmId, popovertargetaction: "hide" }}
+            >
+              No
+            </button>
+          </KeybindingTip>
+          <KeybindingTip shortcut={KEYS.yes} position="bottom" always={confirmOpen}>
+            <button
+              ref={confirmYes}
+              type="button"
+              onClick={() => {
+                confirm.current?.hidePopover();
 
-              if (removing !== null) {
-                remove(removing);
-              }
-            }}
-            data-testid="agents-md-md-file-snippets-remove-yes"
-          >
-            Yes, remove
-          </button>
+                if (removing !== null) {
+                  remove(removing);
+                }
+              }}
+              data-testid="agents-md-md-file-snippets-remove-yes"
+              data-keybinding={KEYS.yes}
+            >
+              Yes, remove
+            </button>
+          </KeybindingTip>
         </div>
 
         {/*

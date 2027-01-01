@@ -365,7 +365,8 @@
 /* popconfirm of "remove" of a row (MdFileSnippets.tsx). No "display" here: closed popover has to stay hidden */
 .agents_md_snippets_popconfirm {
   max-width: 320px;
-  padding: 12px 16px;
+  /* bottom: room for the tooltips with shortcuts under the buttons (KeybindingTip.tsx) */
+  padding: 12px 16px 26px;
   border: 1px solid #dadce0;
   border-radius: 8px;
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
