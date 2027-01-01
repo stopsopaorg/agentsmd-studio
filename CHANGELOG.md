@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.4.1...v2.5.0) (2027-01-01)
+
+
+### Features
+
+* **snippets:** enter and escape shortcuts in the popconfirm of "remove" in matching snippets ([e78150b](https://github.com/stopsopaorg/agentsmd-studio/commit/e78150baeee67eca1e3858bd3d4c185c3686a9af))
+
 ## [2.4.1](https://github.com/stopsopaorg/agentsmd-studio/compare/v2.4.0...v2.4.1) (2026-12-31)
 
 
