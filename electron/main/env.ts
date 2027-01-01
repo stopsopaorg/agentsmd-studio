@@ -30,7 +30,7 @@
  *   3. default - only AGENTS_MD_MATCHER_*: nobody has to invent a path of a socket. Defaults are written to the
  *      file on save too, so the shell scripts (they read only the file) see complete configuration
  *
- * Paths of socket / lock / log may be relative (the defaults are: var/matcher/matcher.sock ...): relative to the
+ * Paths of socket / lock / log may be relative (the defaults are: matcher.sock ...): relative to the
  * directory of the env file. The file and the form keep them as typed ("value"), process.env gets the absolute
  * path ("resolved") - so express and the matcher process never have to know what they are relative to.
  *
@@ -107,7 +107,7 @@ export const ENV_VARS: EnvVarSpec[] = [
       "Path of the unix socket of the matcher process. Relative: from the directory of the settings file. The resolved path has to be shorter than 100 characters (limit of the system).",
     kind: "file",
     group: "general",
-    default: "var/matcher/matcher.sock",
+    default: "matcher.sock",
   },
   {
     name: "AGENTS_MD_MATCHER_LOCK",
@@ -115,7 +115,7 @@ export const ENV_VARS: EnvVarSpec[] = [
     description: "Path of the lock file of the matcher process. Relative: from the directory of the settings file.",
     kind: "file",
     group: "general",
-    default: "var/matcher/matcher.lock",
+    default: "matcher.lock",
   },
   {
     name: "AGENTS_MD_MATCHER_LOG",
@@ -124,7 +124,7 @@ export const ENV_VARS: EnvVarSpec[] = [
       "Path of the log of the matcher process (start / stop, invalid snippets, watcher). Relative: from the directory of the settings file.",
     kind: "file",
     group: "general",
-    default: "var/matcher/matcher.log",
+    default: "matcher.log",
   },
   {
     name: "AGENTS_MD_MATCHER_KEEP_ALIVE_SEC",

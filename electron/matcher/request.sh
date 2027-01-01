@@ -9,9 +9,9 @@
 #   # the same env vars express reads (.env of the project), so this script talks to the same process
 #   export AGENTS_MD_WORKDIR=/Users/me/Workspace
 #   export AGENTS_MD_STORAGE=STOPSOPA__agents_md/STOPSOPA__agents_md
-#   export AGENTS_MD_MATCHER_SOCKET=var/matcher/matcher.sock
-#   export AGENTS_MD_MATCHER_LOCK=var/matcher/matcher.lock
-#   export AGENTS_MD_MATCHER_LOG=var/matcher/matcher.log
+#   export AGENTS_MD_MATCHER_SOCKET=matcher.sock
+#   export AGENTS_MD_MATCHER_LOCK=matcher.lock
+#   export AGENTS_MD_MATCHER_LOG=matcher.log
 #
 #   echo '{"cmd":"tags"}' | /bin/bash pages/ai/xx/agents_md/matcher/request.sh
 #     # {"ok":true,"data":{"tags":["css","node"],"errors":[]}}

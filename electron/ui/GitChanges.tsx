@@ -65,7 +65,13 @@
  * agents-md-git-discard-<side>-<file>, agents-md-git-discard-selected-<side>, agents-md-git-confirm,
  * agents-md-git-confirm-yes, agents-md-git-confirm-no, agents-md-git-pull, agents-md-git-push,
  * agents-md-git-tab-history, agents-md-git-tab-history-behind (warning icon), agents-md-git-tab-unstaged, agents-md-git-history, agents-md-git-history-sync, agents-md-git-history-row-<short hash>,
- * agents-md-git-history-local, agents-md-git-history-remote, agents-md-git-shortcuts-<side>.
+ * agents-md-git-history-local, agents-md-git-history-remote, agents-md-git-shortcuts-<side>, agents-md-git-tab-staged.
+ *
+ * Keyboard shortcuts ("keys-opus56" skill, electron/vendor/keys/keys.ts, activate() is called in agents_md.entry.tsx):
+ * data-keybinding on Commit (meta+k), Push (meta+p), Pull (meta+l) and on the tabs History (meta+h), Not staged
+ * (meta+2), Staged (meta+3). Every one of them shows its shortcut all the time (<KeybindingTip>). The library clicks only
+ * visible and enabled elements: Pull / Push react only when the tab "History" is opened.
+ * <KeybindingTip always> ("key-span-tooltip-react" skill): tooltip visible as long as the element is on the screen.
  */
 import React, { useEffect, useRef, useState } from "react";
 
@@ -81,7 +87,19 @@ import "../vendor/textarea-resize/textareaResize.ts";
 
 import { Tabs, Tab } from "../vendor/tabs/Tabs.tsx";
 
+import { KeybindingTip } from "./KeybindingTip.tsx";
+
 import "./GitChanges.css";
+
+// values of data-keybinding, see "Keyboard shortcuts" in the top comment
+const KEYS = {
+  commit: "commit::meta+k",
+  push: "push::meta+p",
+  pull: "pull::meta+l",
+  history: "history::meta+h",
+  unstaged: "unstaged::meta+2",
+  staged: "staged::meta+3",
+};
 
 type GitFile = {
   file: string;
@@ -794,31 +812,37 @@ export default function GitChanges() {
     return (
       <div className="agents_md_git_bar">
         {/* pull is active also with nothing known to pull: the number is only as fresh as the last fetch */}
-        <button
-          type="button"
-          disabled={busy || fetching || status === null || status.upstream === null}
-          onClick={() => sync("pull")}
-          data-testid="agents-md-git-pull"
-        >
-          <PullIcon />
-          Pull{status !== null && status.behind > 0 ? ` ${status.behind}` : ""}
-        </button>
+        <KeybindingTip shortcut={KEYS.pull} position="bottom" always={open && tab === HISTORY_TAB}>
+          <button
+            type="button"
+            disabled={busy || fetching || status === null || status.upstream === null}
+            onClick={() => sync("pull")}
+            data-testid="agents-md-git-pull"
+            data-keybinding={KEYS.pull}
+          >
+            <PullIcon />
+            Pull{status !== null && status.behind > 0 ? ` ${status.behind}` : ""}
+          </button>
+        </KeybindingTip>
         {/* no upstream: the first push creates the branch on origin */}
-        <button
-          type="button"
-          disabled={
-            busy ||
-            fetching ||
-            status === null ||
-            status.head === null ||
-            (status.upstream !== null && status.ahead === 0)
-          }
-          onClick={() => sync("push")}
-          data-testid="agents-md-git-push"
-        >
-          <PushIcon />
-          Push{status !== null && status.ahead > 0 ? ` ${status.ahead}` : ""}
-        </button>
+        <KeybindingTip shortcut={KEYS.push} position="bottom" always={open && tab === HISTORY_TAB}>
+          <button
+            type="button"
+            disabled={
+              busy ||
+              fetching ||
+              status === null ||
+              status.head === null ||
+              (status.upstream !== null && status.ahead === 0)
+            }
+            onClick={() => sync("push")}
+            data-testid="agents-md-git-push"
+            data-keybinding={KEYS.push}
+          >
+            <PushIcon />
+            Push{status !== null && status.ahead > 0 ? ` ${status.ahead}` : ""}
+          </button>
+        </KeybindingTip>
       </div>
     );
   }
@@ -942,14 +966,17 @@ export default function GitChanges() {
               />
               <label htmlFor="agents_md_git_message">Commit message</label>
             </div>
-            <button
-              type="button"
-              disabled={busy || message.trim() === "" || stagedFiles.length === 0}
-              onClick={commit}
-              data-testid="agents-md-git-commit"
-            >
-              Commit {stagedFiles.length} file{stagedFiles.length === 1 ? "" : "s"}
-            </button>
+            <KeybindingTip shortcut={KEYS.commit} position="top" always={open}>
+              <button
+                type="button"
+                disabled={busy || message.trim() === "" || stagedFiles.length === 0}
+                onClick={commit}
+                data-testid="agents-md-git-commit"
+                data-keybinding={KEYS.commit}
+              >
+                Commit {stagedFiles.length} file{stagedFiles.length === 1 ? "" : "s"}
+              </button>
+            </KeybindingTip>
           </div>
         }
       >
@@ -1022,7 +1049,7 @@ export default function GitChanges() {
             <Tabs index={tab} onChange={setTab} data-testid="agents-md-git-tabs">
               <Tab
                 label={
-                  <>
+                  <KeybindingTip shortcut={KEYS.history} position="top" always={open}>
                     History ({behind})
                     {behind > 0 && (
                       <span
@@ -1034,16 +1061,20 @@ export default function GitChanges() {
                         <WarningIcon />
                       </span>
                     )}
-                  </>
+                  </KeybindingTip>
                 }
-                buttonProps={{ "data-testid": "agents-md-git-tab-history" }}
+                buttonProps={{ "data-testid": "agents-md-git-tab-history", "data-keybinding": KEYS.history }}
               >
                 {syncBar()}
                 {historyList()}
               </Tab>
               <Tab
-                label={`Not staged (${unstagedFiles.length})`}
-                buttonProps={{ "data-testid": "agents-md-git-tab-unstaged" }}
+                label={
+                  <KeybindingTip shortcut={KEYS.unstaged} position="top" always={open}>
+                    Not staged ({unstagedFiles.length})
+                  </KeybindingTip>
+                }
+                buttonProps={{ "data-testid": "agents-md-git-tab-unstaged", "data-keybinding": KEYS.unstaged }}
               >
                 {bar(unstagedFiles, "unstaged")}
                 {list(unstagedFiles, "unstaged")}
@@ -1051,9 +1082,17 @@ export default function GitChanges() {
               </Tab>
               {/* light green button + panel: visually different from "Not staged" */}
               <Tab
-                label={`Staged (${stagedFiles.length})`}
+                label={
+                  <KeybindingTip shortcut={KEYS.staged} position="top" always={open}>
+                    Staged ({stagedFiles.length})
+                  </KeybindingTip>
+                }
                 className="agents_md_git_staged"
-                buttonProps={{ className: "agents_md_git_staged" }}
+                buttonProps={{
+                  className: "agents_md_git_staged",
+                  "data-testid": "agents-md-git-tab-staged",
+                  "data-keybinding": KEYS.staged,
+                }}
               >
                 {bar(stagedFiles, "staged")}
                 {list(stagedFiles, "staged")}

@@ -225,21 +225,21 @@ describe("describe_test: electron/main/env.test.ts", () => {
   it("loadEnv: defaults of matcher are relative, resolved from the directory of the env file", () => {
     const socket = loadEnv().vars.find(({ name }) => name === "AGENTS_MD_MATCHER_SOCKET")!;
 
-    assert.strictEqual(socket.value, "var/matcher/matcher.sock");
+    assert.strictEqual(socket.value, "matcher.sock");
 
-    assert.strictEqual(socket.resolved, path.join(path.dirname(file), "var/matcher/matcher.sock"));
+    assert.strictEqual(socket.resolved, path.join(path.dirname(file), "matcher.sock"));
 
     assert.strictEqual(process.env.AGENTS_MD_MATCHER_SOCKET, socket.resolved);
   });
 
   it("saveEnv: relative path stays relative in the file", () => {
-    const state = saveEnv({ AGENTS_MD_WORKDIR: workdir, AGENTS_MD_STORAGE: storage, AGENTS_MD_MATCHER_SOCKET: "var/matcher/matcher.sock" });
+    const state = saveEnv({ AGENTS_MD_WORKDIR: workdir, AGENTS_MD_STORAGE: storage, AGENTS_MD_MATCHER_SOCKET: "matcher.sock" });
 
     assert.deepStrictEqual(state.problems, []);
 
-    assert.ok(fs.readFileSync(file, "utf8").includes(`AGENTS_MD_MATCHER_SOCKET="var/matcher/matcher.sock"\n`));
+    assert.ok(fs.readFileSync(file, "utf8").includes(`AGENTS_MD_MATCHER_SOCKET="matcher.sock"\n`));
 
-    assert.strictEqual(process.env.AGENTS_MD_MATCHER_SOCKET, path.join(path.dirname(file), "var/matcher/matcher.sock"));
+    assert.strictEqual(process.env.AGENTS_MD_MATCHER_SOCKET, path.join(path.dirname(file), "matcher.sock"));
 
     fs.rmSync(file);
   });

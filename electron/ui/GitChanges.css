@@ -75,9 +75,13 @@
     }
   }
 
-  .agents_md_git_commit > button {
+  /* .keybinding-wrap: <KeybindingTip> around the button */
+  .agents_md_git_commit > .keybinding-wrap {
     flex: 0 0 auto;
-    margin-top: 0;
+
+    > button {
+      margin-top: 0;
+    }
   }
 
   .agents_md_git_top {

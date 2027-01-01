@@ -76,8 +76,8 @@ and the matcher process read env vars exactly as before; `cli/matcher.sh` loads 
 - another file: env var `AGENTSMD_STUDIO_ENV_FILE` (`xx dev` uses `var/dev.env` of the repository - the dev instance
   has its own matcher process)
 - a variable already in the environment of the app wins with the file and is read only in the form
-- `AGENTS_MD_MATCHER_*` have defaults (`var/matcher/matcher.sock` | `.lock` | `.log`, `30`). Relative paths are
-  resolved from the directory of the env file (`~/.config/agentsmd-studio/var/matcher/...`) by the app
+- `AGENTS_MD_MATCHER_*` have defaults (`matcher.sock` | `.lock` | `.log`, `30`). Relative paths are
+  resolved from the directory of the env file (`~/.config/agentsmd-studio/matcher.sock` ...) by the app
   (`main/env.ts`) and by `cli/matcher.sh` - the file keeps them as typed. Written to
   the file on save like everything else - the file is always complete
 

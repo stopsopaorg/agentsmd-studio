@@ -193,8 +193,8 @@ The app writes the values to **`~/.config/agentsmd-studio/.env`**, shows that pa
 Nothing has to be exported in `~/.zshrc`. Later: menu **AgentsMD Studio > Settings...** (`Cmd + ,`) or the link in
 the footer of the window - it edits the same file.
 
-Relative paths of the matcher fields (the defaults: `var/matcher/matcher.sock` ...) are relative to the directory of
-that file: `~/.config/agentsmd-studio/var/matcher/`.
+Relative paths of the matcher fields (the defaults: `matcher.sock` ...) are relative to the directory of
+that file: `~/.config/agentsmd-studio/`.
 
 ### When something doesn't work
 

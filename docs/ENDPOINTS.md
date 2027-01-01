@@ -83,9 +83,9 @@ and return its answer. Matcher keeps all snippets parsed in memory, in sync with
   |                                    | long after the last request. Given to the process only when it is started |
 
   ```bash
-  AGENTS_MD_MATCHER_SOCKET="var/matcher/matcher.sock"
-  AGENTS_MD_MATCHER_LOCK="var/matcher/matcher.lock"
-  AGENTS_MD_MATCHER_LOG="var/matcher/matcher.log"
+  AGENTS_MD_MATCHER_SOCKET="matcher.sock"
+  AGENTS_MD_MATCHER_LOCK="matcher.lock"
+  AGENTS_MD_MATCHER_LOG="matcher.log"
   AGENTS_MD_MATCHER_KEEP_ALIVE_SEC="300"
   ```
 
@@ -256,7 +256,7 @@ curl "http://localhost:${NODE_API_PORT}/agents_md/matcher/status" | jq
 ```json
 {
   "running": true,
-  "socket": "var/matcher/matcher.sock",
+  "socket": "matcher.sock",
   "binary": "/abs/path/pages/ai/xx/agents_md/matcher/target/release/matcher",
   "flag": "matcher85884",
   "keep_alive_sec": 300,

@@ -1,0 +1,23 @@
+/*
+  KeybindingTip.tsx: tooltip with the keyboard shortcut of a button. Top level: the tooltip is a popover, it lives
+  in the top layer.
+*/
+
+/* as big as the button, otherwise the tooltip covers it */
+.keybinding-wrap {
+  display: inline-flex;
+}
+
+.keybinding-tip {
+  --popover-offset: 2px;
+
+  padding: 0 5px;
+  border: 0;
+  border-radius: 3px;
+  background: #202124;
+  color: #fff;
+  font: 11px/16px system-ui, sans-serif;
+  white-space: nowrap;
+  /* visible all the time in the "always" mode: never in the way of the mouse */
+  pointer-events: none;
+}

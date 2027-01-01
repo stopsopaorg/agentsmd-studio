@@ -80,9 +80,9 @@ through the same socket, to the same process:
 ```bash
 AGENTS_MD_WORKDIR="/Users/me/Workspace"
 AGENTS_MD_STORAGE="STOPSOPA__agents_md/STOPSOPA__agents_md"
-AGENTS_MD_MATCHER_SOCKET="var/matcher/matcher.sock"
-AGENTS_MD_MATCHER_LOCK="var/matcher/matcher.lock"
-AGENTS_MD_MATCHER_LOG="var/matcher/matcher.log"
+AGENTS_MD_MATCHER_SOCKET="matcher.sock"
+AGENTS_MD_MATCHER_LOCK="matcher.lock"
+AGENTS_MD_MATCHER_LOG="matcher.log"
 AGENTS_MD_MATCHER_KEEP_ALIVE_SEC="300"
 ```
 
@@ -107,7 +107,7 @@ the process decides where it lands: both clients append stdout + stderr of the p
 ```
 [matcher 4242] 2025-06-10 12:50:40 loaded 37 files (1 invalid) from >/abs/snippets< in 12 ms
 [matcher 4242] 2025-06-10 12:50:40 error: snippet has no body after the metadata section: css/new.md
-[matcher 4242] 2025-06-10 12:50:40 listening on socket=>var/matcher/matcher.sock< keepAliveSec=>300<
+[matcher 4242] 2025-06-10 12:50:40 listening on socket=>matcher.sock< keepAliveSec=>300<
 [matcher 4242] 2025-06-10 12:55:02 watcher: state changed, 38 files in memory
 [matcher 4242] 2025-06-10 13:00:02 idle for 300 sec
 [matcher 4242] 2025-06-10 13:00:02 stopping
@@ -123,9 +123,9 @@ needed, through the generic bridge `bash/socket/socket_on_demand/onDemandSocket.
 # the same variables as in .env of the project (see "Process"), from the root of the project
 export AGENTS_MD_WORKDIR=/Users/me/Workspace
 export AGENTS_MD_STORAGE=STOPSOPA__agents_md/STOPSOPA__agents_md
-export AGENTS_MD_MATCHER_SOCKET=var/matcher/matcher.sock
-export AGENTS_MD_MATCHER_LOCK=var/matcher/matcher.lock
-export AGENTS_MD_MATCHER_LOG=var/matcher/matcher.log
+export AGENTS_MD_MATCHER_SOCKET=matcher.sock
+export AGENTS_MD_MATCHER_LOCK=matcher.lock
+export AGENTS_MD_MATCHER_LOG=matcher.log
 
 echo '{"cmd":"tags"}' | /bin/bash pages/ai/xx/agents_md/matcher/request.sh
 

@@ -31,6 +31,8 @@ import React, { useEffect, useState } from "react";
 
 import { createRoot } from "react-dom/client";
 
+import { activate as activateKeys } from "../vendor/keys/keys.ts";
+
 import MatcherStatus from "./MatcherStatus.tsx";
 
 import MatcherTab from "./MatcherTab.tsx";
@@ -180,6 +182,9 @@ function App() {
 
 // ?t=something which is not a tab (address typed into the address bar, an old link): screen "404" in the place of
 // the tabs - without this check the default tab would be shown under an address which doesn't describe it
+// keyboard shortcuts of the whole page: clicks elements with data-keybinding ("keys-opus56" skill), once per page
+activateKeys();
+
 const urlTab = new URLSearchParams(window.location.search).get("t");
 
 const knownTab = urlTab === null || TABS.some(({ id }) => id === urlTab);
